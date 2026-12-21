@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_title }} — Hey {{ recipient_name }}!{% endblock %}
+
+{% block content %}
+<section class="card card--welcome" aria-labelledby="welcome-heading">
+  <div class="hero-heart" aria-hidden="true">
+    <span class="hero-heart__halo hero-heart__halo--outer"></span>
+    <span class="hero-heart__halo hero-heart__halo--inner"></span>
+    <svg class="hero-heart__svg" viewBox="0 0 120 110" focusable="false">
+      <defs>
+        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FF7AA2"/>
+          <stop offset="55%" stop-color="#E75480"/>
+          <stop offset="100%" stop-color="#D6336C"/>
+        </linearGradient>
+        <radialGradient id="heartShine" cx="35%" cy="30%" r="55%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <path
+        class="hero-heart__path"
+        fill="url(#heartGradient)"
+        d="M60 100 C57 98, 12 68, 12 36 C12 19, 25 8, 40 8 C49 8, 56 13, 60 21 C64 13, 71 8, 80 8 C95 8, 108 19, 108 36 C108 68, 63 98, 60 100 Z"
+      />
+      <path
+        fill="url(#heartShine)"
+        d="M60 96 C57 94, 16 66, 16 36 C16 21, 27 12, 40 12 C49 12, 56 17, 60 25 C64 17, 71 12, 80 12 C93 12, 104 21, 104 36 C104 66, 63 94, 60 96 Z"
+      />
+    </svg>
+    <span class="sparkle sparkle--1"></span>
+    <span class="sparkle sparkle--2"></span>
+    <span class="sparkle sparkle--3"></span>
+    <span class="sparkle sparkle--4"></span>
+  </div>
+
+  <p class="eyebrow">A personal gift for {{ recipient_name }}</p>
+
+  <h1 id="welcome-heading" class="display-title">{{ welcome_heading }}</h1>
+
+  <p class="lead-copy">{{ welcome_subtitle }}</p>
+
+  <div class="action-group">
+    <a class="btn btn--primary btn--lg" href="{{ url_for('proposal') }}">
+      <span>{{ welcome_cta }}</span>
+      <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+
+  <p class="privacy-note">Private &middot; No tracking &middot; Just honest feelings</p>
+</section>
+{% endblock %}

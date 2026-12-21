@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found — {{ app_title }}{% endblock %}
+
+{% block content %}
+<section class="card card--not-found" aria-labelledby="not-found-heading">
+  <p class="error-code" aria-hidden="true">404</p>
+  <h1 id="not-found-heading" class="section-title">This page drifted away</h1>
+  <p class="lead-copy lead-copy--compact">
+    We couldn't find the page you were looking for — let's take you back to
+    <span class="recipient-tag">{{ recipient_name }}</span>'s welcome screen.
+  </p>
+  <div class="action-group">
+    <a class="btn btn--primary" href="{{ url_for('index') }}">
+      {{ home_label }}
+    </a>
+  </div>
+</section>
+{% endblock %}

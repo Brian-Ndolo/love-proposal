@@ -1,0 +1,2 @@
+# Place an optional audio file (e.g., our-song.mp3) in this folder and set
+# MUSIC_FILENAME=our-song.mp3 in your environment or config.py.

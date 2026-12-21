@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}{{ app_title }} — For {{ recipient_name }}{% endblock %}
+
+{% block content %}
+<div
+  class="experience"
+  id="proposal-experience"
+  data-recipient="{{ recipient_name }}"
+>
+  <nav class="step-indicator" id="step-indicator" aria-label="Experience progress">
+    <span class="step-dot step-dot--active" data-step-dot="message" aria-current="step">
+      <span class="sr-only">Step 1: Personal message</span>
+    </span>
+    <span class="step-connector" aria-hidden="true"></span>
+    <span class="step-dot" data-step-dot="proposal">
+      <span class="sr-only">Step 2: The question</span>
+    </span>
+    <span class="step-connector" aria-hidden="true"></span>
+    <span class="step-dot" data-step-dot="response">
+      <span class="sr-only">Step 3: Your answer</span>
+    </span>
+  </nav>
+
+  <!-- Stage 1: Personal Message Reveal -->
+  <section
+    class="card card--stage"
+    id="stage-message"
+    data-stage="message"
+    aria-labelledby="intro-heading"
+  >
+    <p class="eyebrow">For {{ recipient_name }}</p>
+    <h1 id="intro-heading" class="section-title">{{ intro_heading }}</h1>
+
+    <div class="message-stack" id="message-stack" aria-live="polite">
+      {% for line in personal_messages %}
+        <p class="reveal-line" data-line-index="{{ loop.index0 }}">{{ line }}</p>
+      {% endfor %}
+    </div>
+
+    <div class="reveal-controls">
+      <button
+        type="button"
+        class="btn btn--ghost btn--sm"
+        id="btn-skip-reveal"
+        hidden
+      >
+        Reveal all notes
+      </button>
+    </div>
+
+    <div class="action-group" id="continue-group">
+      <button
+        type="button"
+        class="btn btn--primary btn--lg"
+        id="btn-to-proposal"
+      >
+        <span>{{ continue_cta }}</span>
+        <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Stage 2: The Proposal Question -->
+  <section
+    class="card card--stage card--proposal"
+    id="stage-proposal"
+    data-stage="proposal"
+    aria-labelledby="proposal-heading"
+  >
+    <div class="mini-heart" aria-hidden="true">
+      <svg viewBox="0 0 64 58" focusable="false">
+        <path d="M32 54 C30 52, 4 35, 4 19 C4 9, 12 3, 21 3 C26 3, 30 6, 32 10 C34 6, 38 3, 43 3 C52 3, 60 9, 60 19 C60 35, 34 52, 32 54 Z"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow">{{ proposal_eyebrow }}</p>
+    <h2 id="proposal-heading" class="proposal-title">{{ proposal_question }}</h2>
+    <p class="lead-copy lead-copy--compact">{{ proposal_hint }}</p>
+
+    <div class="choice-group" role="group" aria-label="Proposal response options">
+      <button
+        type="button"
+        class="btn btn--yes btn--lg"
+        id="btn-yes"
+      >
+        {{ yes_button_label }}
+      </button>
+      <button
+        type="button"
+        class="btn btn--no btn--lg"
+        id="btn-no"
+      >
+        {{ no_button_label }}
+      </button>
+    </div>
+
+    <div class="secondary-links">
+      <button type="button" class="text-link" id="btn-back-to-message">
+        &larr; Read the message again
+      </button>
+    </div>
+  </section>
+
+  <!-- Stage 3A: YES Response -->
+  <section
+    class="card card--stage card--yes"
+    id="stage-yes"
+    data-stage="yes"
+    aria-labelledby="yes-heading"
+    aria-live="polite"
+  >
+    <div class="celebration-emblem" aria-hidden="true">
+      <span class="celebration-emblem__ring"></span>
+      <svg viewBox="0 0 64 58" focusable="false">
+        <path d="M32 54 C30 52, 4 35, 4 19 C4 9, 12 3, 21 3 C26 3, 30 6, 32 10 C34 6, 38 3, 43 3 C52 3, 60 9, 60 19 C60 35, 34 52, 32 54 Z"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow eyebrow--celebrate">Best moment ever</p>
+    <h2 id="yes-heading" class="response-title">{{ yes_heading }}</h2>
+
+    {% if yes_final_note %}
+      <article class="love-note" id="yes-love-note" aria-label="Final love note">
+        {% if yes_final_note_title %}
+          <h3 class="love-note__title">{{ yes_final_note_title }}</h3>
+        {% endif %}
+        <p class="love-note__body">{{ yes_final_note }}</p>
+      </article>
+    {% endif %}
+
+    <div class="action-group action-group--stacked">
+      <button
+        type="button"
+        class="btn btn--primary"
+        id="btn-more-hearts"
+      >
+        Celebrate again ❤️
+      </button>
+      <div class="secondary-links">
+        <button type="button" class="text-link" id="btn-restart-yes">
+          {{ restart_label }}
+        </button>
+        <span class="link-sep" aria-hidden="true">&middot;</span>
+        <a class="text-link" href="{{ url_for('index') }}">{{ home_label }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stage 3B: NO Response (Gentle & Respectful) -->
+  <section
+    class="card card--stage card--no"
+    id="stage-no"
+    data-stage="no"
+    aria-labelledby="no-heading"
+    aria-live="polite"
+  >
+    <div class="calm-emblem" aria-hidden="true">
+      <svg viewBox="0 0 64 58" focusable="false">
+        <path d="M32 52 C30 50, 6 34, 6 19 C6 10.5, 13 5, 21 5 C26 5, 30 8, 32 12 C34 8, 38 5, 43 5 C51 5, 58 10.5, 58 19 C58 34, 34 50, 32 52 Z"/>
+      </svg>
+    </div>
+
+    <p class="eyebrow eyebrow--calm">Always respected</p>
+    <h2 id="no-heading" class="response-title response-title--calm">{{ no_heading }}</h2>
+    {% if no_support_note %}
+      <p class="lead-copy lead-copy--compact">{{ no_support_note }}</p>
+    {% endif %}
+
+    <div class="secondary-links">
+      <button type="button" class="text-link" id="btn-restart-no">
+        {{ restart_label }}
+      </button>
+      <span class="link-sep" aria-hidden="true">&middot;</span>
+      <a class="text-link" href="{{ url_for('index') }}">{{ home_label }}</a>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="noscript-note">
+      JavaScript is currently turned off, so every message is displayed openly for you above.
+    </p>
+  </noscript>
+</div>
+{% endblock %}
